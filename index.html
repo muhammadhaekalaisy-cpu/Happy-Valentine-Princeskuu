@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine Sayangkuu 😘🥰</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffe6f2, #ffb3ba, #ffcccc);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            animation: fadeIn 2s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .slide {
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(255, 64, 129, 0.4);
+            max-width: 450px;
+            width: 100%;
+            animation: slideIn 1s ease-out;
+            position: relative;
+        }
+        @keyframes slideIn {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .romantic-glow {
+            box-shadow: 0 0 50px rgba(255, 64, 129, 0.6), 0 0 100px rgba(255, 64, 129, 0.3);
+        }
+        h1 {
+            color: #ff4081;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+        }
+        button {
+            margin: 15px;
+            padding: 15px 30px;
+            font-size: 1.3em;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        #yes-btn {
+            background-color: #ff4081;
+            color: white;
+            box-shadow: 0 4px 8px rgba(255, 64, 129, 0.3);
+        }
+        #yes-btn:hover {
+            background-color: #e91e63;
+            transform: scale(1.1);
+        }
+        #no-btn {
+            background-color: #ccc;
+            color: #666;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        #no-btn:hover {
+            /* Tombol Tidak bergerak acak saat di-hover */
+            transform: translateX(50px) rotate(10deg);
+            background-color: #ccc;
+        }
+        .next-btn {
+            background-color: #ff4081;
+            color: white;
+            margin-top: 20px;
+        }
+        .next-btn:hover {
+            background-color: #e91e63;
+            transform: scale(1.05);
+        }
+        .hidden {
+            display: none;
+        }
+        .surprise {
+            color: #ff4081;
+            font-size: 1.6em;
+            font-weight: bold;
+        }
+        .hearts {
+            font-size: 2.5em;
+            color: #ff4081;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+        .hearts-intense {
+            font-size: 3em;
+            color: #ff4081;
+            margin: 20px 0;
+            animation: heartbeat 1s infinite, glow 2s infinite alternate;
+        }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #ff4081; }
+            to { text-shadow: 0 0 20px #ff4081, 0 0 30px #ff4081; }
+        }
+        p {
+            font-size: 1.1em;
+            color: #333;
+            line-height: 1.5;
+        }
+        audio {
+            display: none; /* Sembunyikan player audio */
+        }
+    </style>
+</head>
+<body>
+    <!-- Musik latar romantis (ganti src dengan file MP3 Anda) -->
+    <audio id="bg-music" autoplay loop>
+        <source src="romantic-music.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung audio.
+    </audio>
+
+    <!-- Slide 1: Pertanyaan Awal -->
+    <div id="slide1" class="slide">
+        <h1>Mau jadi Valentine-ku? 💖</h1>
+        <p>Dengan sepenuh hati, aku bertanya... 💕</p>
+        <button id="yes-btn">Ya</button>
+        <button id="no-btn">Tidak</button>
+    </div>
+    
+    <!-- Slide 2: Kejutan Pertama -->
+    <div id="slide2" class="slide hidden">
+        <h1 class="surprise">Yay! Kamu memilih Ya! 🎉</h1>
+        <p>Selamat Hari Valentine, cintaku! Kamu adalah cahaya dalam hidupku, sumber kebahagiaanku, dan impian yang menjadi kenyataan. Aku mencintaimu lebih dalam dari lautan. ❤️</p>
+        <div class="hearts">💕💖💗</div>
+        <button class="next-btn" onclick="nextSlide(2)">Lanjut</button>
+    </div>
+    
+    <!-- Slide 3: Kenangan Romantis -->
+    <div id="slide3" class="slide hidden">
+        <h1 class="surprise">Ingat saat pertama kita bertemu? 💑</h1>
+        <p>Momen itu seperti takdir yang indah. Setiap senyumanmu membuat hatiku berdegup kencang, dan aku bersyukur bisa berbagi hidup ini denganmu. Kamu adalah segalanya bagiku. 💞</p>
+        <div class="hearts">💘💝💓</div>
+        <button class="next-btn" onclick="nextSlide(3)">Lanjut</button>
+    </div>
+    
+    <!-- Slide 4: Janji Cinta -->
+    <div id="slide4" class="slide hidden">
+        <h1 class="surprise">Janji aku untukmu... 🤝</h1>
+        <p>Aku berjanji akan selalu ada di sisimu, melalui suka dan duka. Cintaku padamu tak akan pernah pudar, seperti bintang di langit malam. Bersama, kita akan ciptakan kisah cinta yang abadi. 🌟</p>
+        <div class="hearts">💖💗💘</div>
+        <button class="next-btn" onclick="nextSlide(4)">Lanjut</button>
+    </div>
+    
+    <!-- Slide 5: Penutup Awal -->
+    <div id="slide5" class="slide hidden">
+        <h1 class="surprise">Terima kasih telah menjadi Valentine-ku! 😘</h1>
+        <p>Ini baru awal dari petualangan kita. Sampai jumpa di dunia nyata, sayang. Aku mencintaimu selamanya. 💕💖💗💘💝💞💓</p>
+        <div class="hearts">❤️💖💗💘💝💞💓</div>
+        <button class="next-btn" onclick="nextSlide(5)">Lanjut</button>
+    </div>
+
+    <!-- Slide 6: Ngeselin (Menggoda) -->
+    <div id="slide6" class="slide hidden">
+        <h1 class="surprise">Kamu ngeselin banget sih! 😏</h1>
+        <p>Tapi aku suka banget, sayang. Cara kamu manja, lucu, dan bikin aku ketawa setiap hari—itu yang bikin aku jatuh cinta lebih dalam. Kamu adalah kejutan terindah dalam hidupku. 💋</p>
+        <div class="hearts">😘💕💖</div>
+        <button class="next-btn" onclick="nextSlide(6)">Lanjut</button>
+    </div>
+    
+    <!-- Slide 7: Jaga Kesehatan -->
+    <div id="slide7" class="slide hidden">
+        <h1 class="surprise">Jaga kesehatan kita ya, cintaku! 🏥💚</h1>
+        <p>Karena aku ingin kita bersama selamanya, sehat dan bahagia. Aku janji akan selalu ingatkanmu makan tepat waktu, olahraga bareng, dan jaga diri agar bisa terus tersenyum untukku. Kamu adalah prioritas utamaku. ❤️‍🩹</p>
+        <div class="hearts">💚💖💗</div>
+        <button class="next-btn" onclick="nextSlide(7)">Lanjut</button>
+    </div>
+    
+    <!-- Slide 8: Minta untuk Sampai Selamanya -->
+    <div id="slide8" class="slide hidden">
+        <h1 class="surprise">Aku minta... sampai selamanya! 🤞</h1>
+        <p>Tetap bersamaku, ya? Melalui angin topan atau hari cerah, aku ingin tanganmu selalu dalam genggamanku. Cintaku padamu tak akan pernah berakhir—janji aku akan buat setiap hari kita penuh cinta dan kebahagiaan. 🌹</p>
+        <div class="hearts">🤞💘💝</div>
+        <button class="next-btn" onclick="nextSlide(8)">Lanjut</button>
+    </div>
+    
+    <!-- Slide 9: Harapan Masa Depan -->
+    <div id="slide9" class="slide hidden">
+        <h1 class="surprise">Mimpi kita bersama... 🏡👨‍👩‍👧‍👦</h1>
+        <p>Aku bayangkan kita membangun rumah tangga penuh tawa, anak-anak lucu, dan petualangan tak terlupakan. Kamu adalah mitra hidupku, dan aku tak sabar menjalani masa depan ini denganmu. Semua impianku ada di matamu. 💍</p>
+        <div class="hearts">🏡💖💗</div>
+        <button class="next-btn" onclick="nextSlide(9)">Lanjut</button>
+    </div>
+    
+    <!-- Slide 10: Paling Romantis (Penutup Akhir) -->
+    <div id="slide10" class="slide hidden romantic-glow">
+        <h1 class="surprise">Aku Cinta Kamu Lebih Dari Segalanya! 😍💕</h1>
+        <p>Sayangkuu, kamu adalah napasku, denyut jantungku, dan bintang di langit malamku. Tanpa kamu, dunia ini gelap. Aku mencintaimu dengan seluruh jiwa dan raga—selamanya, sampai akhir waktu. Kamu adalah Valentine-ku yang abadi. Terima kasih telah ada di hidupku. 😘🥰❤️💖💗💘💝💞💓</p>
+        <div class="hearts-intense">❤️💖💗💘💝💞💓😍🥰</div>
+        <p>(Refresh halaman untuk ulang kejutan ini, atau simpan sebagai kenangan manis kita!)</p>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const bgMusic = document.getElementById('bg-music');
+        let currentSlide = 1;
+
+        // Fungsi untuk pindah ke slide berikutnya
+        function nextSlide(slideNumber) {
+            slides[slideNumber - 1].classList.add('hidden');
+            slides[slideNumber].classList.remove('hidden');
+            currentSlide = slideNumber + 1;
+        }
+
+        // Tombol Ya langsung pindah ke slide 2
+        document.getElementById('yes-btn').addEventListener('click', () => {
+            nextSlide(1);
+            bgMusic.play();
+        });
+
+        // Tombol Tidak tidak berfungsi
+        document.getElementById('no-btn').addEventListener('click', (e) => {
+            e.preventDefault();
+        });
+
+        // Mulai musik saat halaman dimuat
+        window.addEventListener('load', () => {
+            bgMusic.play().catch(() => {
+                // Jika autoplay diblokir, musik dimulai saat klik Ya
+            });
+        });
+    </script>
+</body>
+</html>
